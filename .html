@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coding With Devendra Prasad Keshari</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#10152b;
+ color:white;
+}
+header{
+ background:linear-gradient(120deg,#6a11cb,#2575fc);
+ padding:25px 12px;
+ text-align:center;
+}
+header h1{margin:0;font-size:25px}
+header p{margin-bottom:0}
+main{
+ max-width:850px;
+ margin:20px auto;
+ padding:15px;
+}
+.panel{
+ background:#1c2545;
+ padding:18px;
+ border-radius:14px;
+ margin-bottom:18px;
+}
+select,button{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border:0;
+ border-radius:8px;
+ font-size:16px;
+}
+select{background:white;color:#111}
+button{
+ background:#00d4ff;
+ color:#10152b;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#00a9cc}
+#lesson{
+ background:#101a35;
+ padding:15px;
+ border-radius:10px;
+ line-height:1.7;
+}
+pre{
+ background:#050914;
+ color:#7cffb2;
+ padding:13px;
+ border-radius:8px;
+ overflow:auto;
+ white-space:pre-wrap;
+}
+.question{
+ background:#263354;
+ padding:12px;
+ border-radius:9px;
+ margin:12px 0;
+}
+label{display:block;margin:8px 0}
+#result{font-size:20px;color:#7cffb2}
+footer{text-align:center;padding:20px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+<h1>💻 Coding With Devendra Prasad Keshari</h1>
+<p>सीखो Coding बिल्कुल आसान हिंदी में</p>
+</header>
+
+<main>
+<section class="panel">
+<h2>📚 अपना Course चुनें</h2>
+
+<select id="course">
+<option value="html">HTML Course</option>
+<option value="css">CSS Course</option>
+<option value="js">JavaScript Course</option>
+</select>
+
+<select id="chapter"></select>
+
+<button onclick="showLesson()">पाठ खोलें</button>
+</section>
+
+<section class="panel">
+<h2>📖 आपका पाठ</h2>
+<div id="lesson">अपना Chapter चुनें।</div>
+</section>
+
+<section class="panel">
+<h2>📝 Quiz Test</h2>
+<p>हर सही जवाब के 10 अंक मिलेंगे।</p>
+<div id="quiz"></div>
+<button onclick="submitQuiz()">Quiz जमा करें</button>
+<p id="result"></p>
+</section>
+</main>
+
+<footer>
+Made with ❤️ | Coding With Devendra Prasad Keshari
+</footer>
+
+<script>
+const courses = {
+html: {
+chapters: [
+["HTML क्या है?","HTML वेबसाइट बनाने की भाषा है।","<h1>नमस्ते दुनिया</h1>"],
+["HTML का ढाँचा","हर HTML पेज में html, head और body होते हैं।","<!DOCTYPE html>\n<html>\n<head><title>मेरा पेज</title></head>\n<body>नमस्ते</body>\n</html>"],
+["Heading","Heading के लिए h1 से h6 टैग होते हैं।","<h1>बड़ा शीर्षक</h1>\n<h2>छोटा शीर्षक</h2>"],
+["Paragraph","p टैग से पैराग्राफ लिखते हैं।","<p>यह मेरा पहला पैराग्राफ है।</p>"],
+["Link","a टैग से लिंक बनता है।","<a href='https://example.com'>वेबसाइट खोलें</a>"],
+["Image","img टैग से तस्वीर लगाते हैं।","<img src='photo.jpg' alt='मेरी फोटो'>"],
+["List","ul और ol से सूची बनती है।","<ul><li>आम</li><li>सेब</li></ul>"],
+["Table","table से तालिका बनती है।","<table><tr><td>नाम</td><td>देवेंद्र</td></tr></table>"],
+["Form","Form में उपयोगकर्ता जानकारी भर सकता है।","<input type='text' placeholder='अपना नाम'>"],
+["Button","button टैग से बटन बनता है।","<button>यहाँ क्लिक करें</button>"]
+],
+quiz: [
+["HTML का पूरा नाम क्या है?",["Hyper Text Markup Language","High Text Machine Language","Home Tool Markup"],0],
+["HTML किस काम आती है?",["गेम खेलने","वेबसाइट बनाने","गाना सुनने"],1],
+["सबसे बड़ी Heading कौन-सी है?",["h6","h1","h4"],1],
+["Paragraph का टैग क्या है?",["p","img","br"],0],
+["Link का टैग क्या है?",["a","h1","table"],0],
+["Image का टैग क्या है?",["pic","img","image"],1],
+["List का एक टैग कौन-सा है?",["ul","head","title"],0],
+["Table की Row का टैग?",["td","tr","th"],1],
+["Input किसमें काम आता है?",["जानकारी लेने","रंग भरने","संगीत बजाने"],0],
+["Button का टैग क्या है?",["click","button","press"],1]
+]
+},
+css: {
+chapters: [
+["CSS क्या है?","CSS वेबसाइट को सुंदर बनाने के लिए इस्तेमाल होती है।","body { background: blue; }"],
+["Color","color से अक्षरों का रंग बदलता है।","p { color: red; }"],
+["Background","background से पीछे का रंग बदलता है।","body { background: yellow; }"],
+["Font Size","font-size से अक्षरों का आकार बदलता है।","h1 { font-size: 30px; }"],
+["Text Align","text-align से टेक्स्ट की जगह बदलती है।","h1 { text-align: center; }"],
+["Border","border से किनारा बनता है।","div { border: 2px solid red; }"],
+["Margin","margin से बाहर की दूरी तय होती है।","div { margin: 20px; }"],
+["Padding","padding से अंदर की दूरी तय होती है।","div { padding: 15px; }"],
+["Border Radius","border-radius से कोने गोल होते हैं।","button { border-radius: 12px; }"],
+["Hover","hover पर माउस ले जाने से स्टाइल बदलती है।","button:hover { background: orange; }"]
+],
+quiz: [
+["CSS का काम क्या है?",["वेबसाइट सजाना","वीडियो बनाना","फाइल हटाना"],0],
+["Text का रंग बदलने के लिए?",["background","color","size"],1],
+["पीछे का रंग बदलने के लिए?",["background","font","border"],0],
+["अक्षरों का आकार?",["font-size","margin","padding"],0],
+["टेक्स्ट बीच में करने के लिए?",["text-align","color","border"],0],
+["किनारा बनाने के लिए?",["border","font","width"],0],
+["बाहर की दूरी?",["padding","margin","color"],1],
+["अंदर की दूरी?",["padding","margin","hover"],0],
+["कोने गोल करने के लिए?",["border-radius","font-size","text-align"],0],
+["माउस ले जाने पर स्टाइल?",["hover","click","body"],0]
+]
+},
+js: {
+chapters: [
+["JavaScript क्या है?","JavaScript वेबसाइट में काम करने वाली भाषा है।","alert('नमस्ते!');"],
+["Variable","Variable में जानकारी रखी जाती है।","let name = 'Devendra';"],
+["Number","Number में संख्या रख सकते हैं।","let age = 15;"],
+["String","String में टेक्स्ट रखा जाता है।","let city = 'Bhopal';"],
+["Function","Function एक काम करने वाला कोड समूह है।","function hello(){ alert('Hello'); }"],
+["If Else","if else से शर्त के अनुसार काम होता है।","if(10 > 5){ alert('सही'); }"],
+["Array","Array में कई चीजें रख सकते हैं।","let fruits = ['आम','सेब','केला'];"],
+["Loop","Loop से काम बार-बार किया जाता है।","for(let i=1;i<=5;i++){ console.log(i); }"],
+["Event","Event से क्लिक जैसे काम पकड़े जाते हैं।","button.onclick = function(){ alert('क्लिक हुआ'); };"],
+["Console","Console में संदेश देख सकते हैं।","console.log('नमस्ते');"]
+],
+quiz: [
+["JavaScript का काम?",["वेबसाइट में काम कराना","सिर्फ रंग करना","फोटो खींचना"],0],
+["Variable बनाने के लिए?",["let","color","font"],0],
+["Number किसे कहते हैं?",["नाम","संख्या","रंग"],1],
+["String में क्या होता है?",["टेक्स्ट","सिर्फ नंबर","तस्वीर"],0],
+["Function क्या है?",["कोड का समूह","रंग","फाइल"],0],
+["शर्त के लिए?",["if","img","table"],0],
+["Array में क्या रख सकते हैं?",["कई चीजें","सिर्फ एक अक्षर","कुछ नहीं"],0],
+["बार-बार काम करने के लिए?",["loop","color","heading"],0],
+["क्लिक जैसे काम को क्या कहते हैं?",["Event","String","Number"],0],
+["संदेश देखने के लिए?",["console.log","background","border"],0]
+]
+}
+};
+
+const courseSelect = document.getElementById("course");
+const chapterSelect = document.getElementById("chapter");
+const lesson = document.getElementById("lesson");
+const quiz = document.getElementById("quiz");
+const result = document.getElementById("result");
+
+function updateChapters(){
+ const selected = courses[courseSelect.value];
+ chapterSelect.innerHTML = "";
+ selected.chapters.forEach((item,index)=>{
+  const option = document.createElement("option");
+  option.value = index;
+  option.textContent = "Chapter " + (index+1) + " : " + item[0];
+  chapterSelect.appendChild(option);
+ });
+ showLesson();
+ startQuiz();
+}
+
+function showLesson(){
+ const item = courses[courseSelect.value].chapters[chapterSelect.value];
+ if(!item) return;
+ lesson.innerHTML = "<h3>Chapter " + (Number(chapterSelect.value)+1) + " : " + item[0] + "</h3><p>" + item[1] + "</p><h3>उदाहरण कोड:</h3>";
+ const pre = document.createElement("pre");
+ pre.textContent = item[2];
+ lesson.appendChild(pre);
+}
+
+function startQuiz(){
+ quiz.innerHTML = "";
+ result.textContent = "";
+ const questions = courses[courseSelect.value].quiz;
+ questions.forEach((q,i)=>{
+  const box = document.createElement("div");
+  box.className = "question";
+  const heading = document.createElement("h3");
+  heading.textContent = (i+1) + ". " + q[0];
+  box.appendChild(heading);
+  q[1].forEach((answer,j)=>{
+   const label = document.createElement("label");
+   const radio = document.createElement("input");
+   radio.type = "radio";
+   radio.name = "q" + i;
+   radio.value = j;
+   label.appendChild(radio);
+   label.append(" " + answer);
+   box.appendChild(label);
+  });
+  quiz.appendChild(box);
+ });
+}
+
+function submitQuiz(){
+ const questions = courses[courseSelect.value].quiz;
+ let score = 0;
+ questions.forEach((q,i)=>{
+  const selected = document.querySelector('input[name="q'+i+'"]:checked');
+  if(selected && Number(selected.value) === q[2]) score += 10;
+ });
+ result.textContent = "आपका स्कोर: " + score + " / 100 अंक";
+}
+
+courseSelect.addEventListener("change",updateChapters);
+chapterSelect.addEventListener("change",showLesson);
+updateChapters();
+</script>
+</body>
+</html>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://devendraprasadkeshari914-arch.github.io/coding-with-Devendra-/</loc>
+  </url>
+</urlset>
+
